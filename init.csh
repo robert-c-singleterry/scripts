@@ -46,7 +46,7 @@ else if ( $comp == "ifx" ) then
     setenv FPM_FC "ifx"
     unsetenv FPM_LDFLAGS
     if ( $type == "release" ) then
-	setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g  -O3 -check none          -qopt-report=5 -qopt-report-phase=all -mtune=corei7-avx -WB -align array64byte -fno-alias -finline-functions -pad    -funroll-loops "
+	setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g  -O3 -check none          -qopt-report=3 -qopt-report-phase=all -mtune=corei7-avx -WB -align array64byte -fno-alias -finline-functions -pad    -funroll-loops "
     else if ( $type == "debug" ) then
 	setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g1 -O0 -check all,nouninit,noarg_temp_created "
     endif
