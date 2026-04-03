@@ -1,0 +1,28 @@
+# Scripts
+
+- build_success.csh
+   * prints the last line of build.log in the `progs.dat` file
+- clone.csh
+   * generates a `git clone` for all in the `progs.dat` file
+- compile_all.csh
+   * compiles all projects in the `progs.dat` file
+- copyright.csh
+   * changes the copyright from 2024 or 2025 to 2026
+- del_build.csh
+   * deletes the `build`, `lst`, and `yaml` directories created by `compile_all.csh` script
+- git_status.csh
+   * performs a `git status` in the `progs.dat` file
+- init.csh
+   * initializes the compiler to use and whether a release (full optimization) or debug (no optimization) for each project.  Note: `compile_all.csh` has its own set of parameters.  This script is only used for individual project builds/runs.
+- run_success.csh
+   * search the `run.log` file for the `<ERROR>` string
+- wipe.csh
+   * deletes the `build`, `lst`, and `yaml` directories created by `compile_all.csh` script along with the `*.log` files
+- progs.dat
+   * the list of bulk projects to include in a bulk script
+   * not included so far
+      - AES_Progs
+      - full_sato_coeff_data
+      - golf
+      - testing
+      - OLD_*
