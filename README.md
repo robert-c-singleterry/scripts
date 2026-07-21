@@ -4,6 +4,8 @@
    * prints the last line of build.log in the `progs.dat` file
 - clone.csh
    * generates a `git clone` for all in the `progs.dat` file
+- compile.csh
+   * compiles all projects in the `progs.dat` file for each debug/release and gfortran/ifx
 - compile_all.csh
    * compiles all projects in the `progs.dat` file
 - copyright.csh
