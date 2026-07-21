@@ -33,9 +33,9 @@ if ( $comp == "gcc" ) then
     setenv FPM_FC "gfortran"
     unsetenv FPM_LDFLAGS
     if ( $type == "release" ) then
-	setenv FPM_FFLAGS "-ffree-form -ffree-line-length-0 -fbacktrace -O3"
+	setenv FPM_FFLAGS "-ffree-form -ffree-line-length-0 -g  -fbacktrace -O3"
     else if ( $type == "debug" ) then
-	setenv FPM_FFLAGS "-ffree-form -ffree-line-length-0 -fbacktrace -O0 -fcheck=all"
+	setenv FPM_FFLAGS "-ffree-form -ffree-line-length-0 -g1 -fbacktrace -O0 -fcheck=all "
     endif
 #
 #####################################################################################################
@@ -46,9 +46,9 @@ else if ( $comp == "ifx" ) then
     setenv FPM_FC "ifx"
     unsetenv FPM_LDFLAGS
     if ( $type == "release" ) then
-	setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g  -O3 -check none                            -qopt-report=3 -mtune=corei7-avx -WB -align array64byte -fno-alias -finline-functions -pad    -funroll-loops "
+	setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g  -O3 -fp-model=strict -check none                            -qopt-report=3 -mtune=corei7-avx -WB -align array64byte -fno-alias -finline-functions -pad    -funroll-loops "
     else if ( $type == "debug" ) then
-	setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g1 -O0 -check all,nouninit,noarg_temp_created "
+	setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g1 -O0 -fp-model=strict -check all,nouninit,noarg_temp_created "
     endif
 #
 endif
