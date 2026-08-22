@@ -116,23 +116,13 @@ foreach project ( "`cat scripts/progs.dat`" )
 #
     if ( $compiler == "gfortran" ) then
 	setenv FPM_FC "gfortran"
-	unsetenv FPM_LDFLAGS
-	if ( $debug == "release" ) then
-	    setenv FPM_FFLAGS "-ffree-form -ffree-line-length-0 -fbacktrace -g  -O3"
-	else if ( $debug == "debug" ) then
-	    setenv FPM_FFLAGS "-ffree-form -ffree-line-length-0 -fbacktrace -g1 -O0 -fcheck=all"
-	endif
-	gfortran --version
     else if ( $compiler == "ifx" ) then
 	setenv FPM_FC "ifx"
-	unsetenv FPM_LDFLAGS
-	if ( $debug == "release" ) then
-	    setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g  -O3 -fp-model=strict -check none                            -qopt-report=3 -mtune=corei7-avx -WB -align array64byte -fno-alias -finline-functions -pad    -funroll-loops "
-	else if ( $debug == "debug" ) then
-	    setenv FPM_FFLAGS "-list -list-line-len=132 -show all -traceback -heap-arrays -g1 -O0 -fp-model=strict -check all,nouninit,noarg_temp_created "
-	endif
-	ifx --version
     endif
+    unsetenv FPM_LDFLAGS
+    setenv FPM_FFLAGS "`cat ../scripts/${FPM_FC}_${$type}_fflags.txt`"
+    $FPM_FC --version
+    echo "With Options: `printenv FPM_FFLAGS`"
 #
     echo "****************************************************************************************************"
     echo "Building"
