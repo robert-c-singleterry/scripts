@@ -57,7 +57,7 @@ foreach project ( "`cat scripts/progs.dat`" )
     echo
     echo "===================================================================================================="
     echo "===================================================================================================="
-    echo "Project $project with Compiler $compiler and Optimization $debug at $count out of $progs_count -- Wiping unnecessary directories and files and pulling the latest version"
+    echo "Wiping unnecessary directories and files and pulling the latest version for $count out of $progs_count -- Project $project"
     echo "===================================================================================================="
     echo "===================================================================================================="
     echo
@@ -103,7 +103,7 @@ foreach project ( "`cat scripts/progs.dat`" )
     echo
     echo "===================================================================================================="
     echo "===================================================================================================="
-    echo "Project $project with Compiler $compiler and Optimization $debug at $count out of $progs_count -- Building, running, and installing the latest version if necessary"
+    echo "Building, running, and installing (if necessary) for $count out of $progs_count with Compiler $compiler and Optimization $debug for Project $project"
     echo "===================================================================================================="
     echo "===================================================================================================="
     echo
@@ -114,18 +114,18 @@ foreach project ( "`cat scripts/progs.dat`" )
     echo "Setting up the compiler"
     echo 
 #
-    setenv FPM_FC = "$compiler"
+    setenv FPM_FC "$compiler"
     unsetenv FPM_LDFLAGS
-    setenv FPM_FFLAGS "`cat ../scripts/${FPM_FC}_${$type}_fflags.txt`"
+    setenv FPM_FFLAGS "`cat ../scripts/${FPM_FC}_${debug}_fflags.txt`"
     $FPM_FC --version
-    echo "With Options: `printenv FPM_FFLAGS`"
 #
     echo "****************************************************************************************************"
-    echo "Building"
+    echo "Building with  =*=${FPM_FC}=*=  with  =*=${FPM_FFLAGS}=*="
     if ( -e build.log ) then
 	rm build.log
     endif
     source build.csh >& build.log
+    printf "Build log for Project %-21s: %s\n" ${project} "`tail -n 1 build.log`"
 #
     echo "****************************************************************************************************"
     echo "Running"
@@ -133,6 +133,7 @@ foreach project ( "`cat scripts/progs.dat`" )
 	rm run.log
     endif
     source run.csh >& run.log
+    printf "Run log for Executable Project %-21s: %i\n" ${project} "`grep -i -c '<ERROR>' run.log`"
 #
     echo "****************************************************************************************************"
     echo "Moving Files"
@@ -169,14 +170,7 @@ echo "==========================================================================
 echo "===================================================================================================="
 echo
 #
-foreach project ( "`cat scripts/progs.dat`" )
-#
-#
-    chdir $project
-    printf "Build log for Executable Project %-20s: %s\n" ${project} "`tail -n 1 build.log`"
-    chdir ..
-#
-end
+source scripts/build_success.csh
 #
 echo "===================================================================================================="
 echo "===================================================================================================="
@@ -185,12 +179,6 @@ echo "==========================================================================
 echo "===================================================================================================="
 echo
 #
-foreach project ( "`cat scripts/progs.dat`" )
-#
-    chdir $project
-    printf "Run log for Executable Project %-20s: %i\n" ${project} "`grep -i -c '<ERROR>' run.log`"
-    chdir ..
-#
-end
+source scripts/run_success.csh
 #
 exit

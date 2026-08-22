@@ -1,5 +1,8 @@
 #!/bin/csh
 #
+set counter = 1
+set tot = 4
+#
 foreach opt  ( "debug" "release" )
     foreach comp ( "gfortran" "ifx" )
 #
@@ -9,28 +12,19 @@ foreach opt  ( "debug" "release" )
 #
 	echo
 	echo
-	echo "Compiling with ${opt} and ${comp}"
+	echo "${counter} out of ${tot} - Compiling with ${opt} and ${comp}"
+	@ counter ++
 	source scripts/compile_all.csh ${opt} ${comp} >& compile_${opt}_${comp}.log
 #
 	echo "===================================================================================================="
-	echo "Print out the building success"
+	echo "Print out the building success for  ${FPM_FC}  with Fortran flags  ${FPM_FFLAGS}"
 	echo "===================================================================================================="
-	echo
-	foreach project ( "`cat scripts/progs.dat`" )
-	    chdir $project
-	    printf "Build log for Executable Project %-20s: %s\n" ${project} "`tail -n 1 build.log`"
-	    chdir ..
-	end
+	source scripts/build_success.csh
 #
 	echo "===================================================================================================="
-	echo "Print out the runing success"
+	echo "Print out the running success for  ${FPM_FC}  with Fortran flags  ${FPM_FFLAGS}"
 	echo "===================================================================================================="
-	echo
-	foreach project ( "`cat scripts/progs.dat`" )
-	    chdir $project
-	    printf "Run log for Executable Project %-20s: %i\n" ${project} "`grep -i -c '<ERROR>' run.log`"
-	    chdir ..
-	end
+	source scripts/run_success.csh
 #
     end
 end

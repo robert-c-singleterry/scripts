@@ -1,5 +1,8 @@
 #!/bin/csh
 #
+set old_year = "2025"
+set new_year = "2026"
+#
 foreach file ( `ls -1 --ignore="*.log" --ignore="*.dat" --ignore="OLD*" --ignore="*.csh"` )
     chdir ${file}
     if ( ! ( -e "fpm.toml" ) ) then
@@ -8,11 +11,11 @@ foreach file ( `ls -1 --ignore="*.log" --ignore="*.dat" --ignore="OLD*" --ignore
     if ( -e "fpm.toml.new" ) then
 	rm fpm.toml.new
     endif
-    sed 's/2024/2026/g' fpm.toml | sed 's/2025/2026/g' | sed 's/larc.nasa.gov:singleterry/com:robert.singleterry-group/g' >& fpm.toml.new
+    sed 's/${old_year}/${new_year}/g' fpm.toml >& fpm.toml.new
     rm fpm.toml
     mv fpm.toml.new fpm.toml
     git add fpm.toml
-    git commit -m "Fixed fpm.toml to work with new gitlab site and copyright date from 2024 to 2026"
+    git commit -m "Fixed fpm.toml to work with new gitlab site and copyright date from ${old_year} to ${new_year}"
     git push
     chdir ..
 end

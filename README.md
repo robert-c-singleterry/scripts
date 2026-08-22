@@ -1,4 +1,4 @@
-# Scripts
+# CSH Scripts
 
 - build_success.csh
    * prints the last line of build.log in the `progs.dat` file
@@ -28,3 +28,14 @@
       - golf
       - testing
       - OLD_*
+
+# Text Files
+
+- gfortran_debug_fflags.txt
+   * fortran compiler flags for this compiler and optimization type
+- gfortran_release_fflags.txt
+   * fortran compiler flags for this compiler and optimization type
+- ifx_debug_fflags.txt
+   * fortran compiler flags for this compiler and optimization type
+- ifx_release_fflags.txt
+   * fortran compiler flags for this compiler and optimization type
