@@ -13,24 +13,19 @@ set type = "$2"
 # Check input for valid values
 #####################################################################################################
 #
-if ( $comp != "gcc"  &&  $comp != "ifx"  ) then
-    echo "% source init.csh <gcc|ifx> <release|debug>"
+if ( $comp != "gfortran"  &&  $comp != "ifx"  ) then
+    echo "% source init.csh <gfortran|ifx> <release|debug>"
     echo "   Your Input: -${comp}-  -${type}-"
     exit
 endif
 #
 if ( $type != "release"  &&  $type != "debug" ) then
-    echo "% source init.csh <gcc|ifx> <release|debug>"
+    echo "% source init.csh <gfortran|ifx> <release|debug>"
     echo "   Your Input: -${comp}-  -${type}-"
     exit
 endif
 #
-if ( $comp == "gcc" ) then
-    setenv FPM_FC "gfortran"
-else if ( $comp == "ifx" ) then
-    setenv FPM_FC "ifx"
-endif
-#
+setenv FPM_FC "$comp"
 unsetenv FPM_LDFLAGS
 setenv FPM_FFLAGS "`cat ../scripts/${FPM_FC}_${$type}_fflags.txt`"
 #

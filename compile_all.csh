@@ -114,11 +114,7 @@ foreach project ( "`cat scripts/progs.dat`" )
     echo "Setting up the compiler"
     echo 
 #
-    if ( $compiler == "gfortran" ) then
-	setenv FPM_FC "gfortran"
-    else if ( $compiler == "ifx" ) then
-	setenv FPM_FC "ifx"
-    endif
+    setenv FPM_FC = "$compiler"
     unsetenv FPM_LDFLAGS
     setenv FPM_FFLAGS "`cat ../scripts/${FPM_FC}_${$type}_fflags.txt`"
     $FPM_FC --version
