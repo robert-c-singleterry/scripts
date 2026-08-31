@@ -12,7 +12,7 @@ foreach opt  ( "debug" "release" )
 #
 	echo
 	echo
-	echo "${counter} out of ${tot} - Compiling with ${opt} and ${comp}"
+	echo "${counter} out of ${tot} - Compiling with ${opt} and ${comp} at `date`"
 	@ counter ++
 	source scripts/compile_all.csh ${opt} ${comp} >& compile_${opt}_${comp}.log
 #
