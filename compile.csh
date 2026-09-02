@@ -1,5 +1,7 @@
 #!/bin/csh
 #
+source scripts/git_status.csh
+#
 set counter = 1
 set tot = 4
 #
@@ -13,7 +15,8 @@ foreach opt  ( "debug" "release" )
 	echo
 	echo
 	echo "${counter} out of ${tot} - Compiling with ${opt} and ${comp} at `date`"
-	@ counter ++
+	echo "    -- Compiler ${FPM_FC}"
+	echo "    -- Options  ${FPM_FFLAGS}"
 	source scripts/compile_all.csh ${opt} ${comp} >& compile_${opt}_${comp}.log
 #
 	echo "===================================================================================================="
@@ -25,6 +28,8 @@ foreach opt  ( "debug" "release" )
 	echo "Print out the running success for  ${FPM_FC}  with Fortran flags  ${FPM_FFLAGS}"
 	echo "===================================================================================================="
 	source scripts/run_success.csh
+#
+	@ counter ++
 #
     end
 end
