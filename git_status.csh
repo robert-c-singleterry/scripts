@@ -2,7 +2,7 @@
 #
 foreach project ( "`cat scripts/progs.dat`" )
     chdir $project
-    echo "********************  git status for Project $project  ********************"
+    printf "********************  git status for Project     %-21s\n" ${project}
     git status
     sleep 0.5
     chdir ..

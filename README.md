@@ -5,7 +5,7 @@
 - clone.csh
    * generates a `git clone` for all in the `progs.dat` file
 - compile.csh
-   * compiles all projects in the `progs.dat` file for each debug/release and gfortran/ifx
+   * compiles all projects in the `progs.dat` file for each debug/release and gfortran/ifx (the last version compiled is ifx/release as these are installed)
 - compile_all.csh
    * compiles all projects in the `progs.dat` file
 - copyright.csh
