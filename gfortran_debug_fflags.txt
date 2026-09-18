@@ -1,1 +1,1 @@
--ffree-form -ffree-line-length-0 -g3 -fbacktrace -O0 -fcheck=all 
+-ffree-form -ffree-line-length-0 -fno-automatic -g3 -fbacktrace -O0 -fcheck=all 

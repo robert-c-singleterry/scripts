@@ -6,11 +6,7 @@ foreach project ( "`cat scripts/progs.dat`" )
 #
     echo "Wiping out all previous compiles for Project $project"
 #
-    foreach file ( "build.log" "run.log" "pull.log" "install.log" )
-	if ( -e $file ) then
-	    rm $file
-	endif
-    end
+    rm *.log >& /dev/null
 #
     foreach direct ( "build" "lst" "yaml" )
 	if ( -d $direct ) then

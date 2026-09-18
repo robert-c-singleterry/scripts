@@ -15,8 +15,6 @@ foreach opt  ( "debug" "release" )
 	echo
 	echo
 	echo "${counter} out of ${tot} - Compiling with ${opt} and ${comp} at `date`"
-	echo "    -- Compiler ${FPM_FC}"
-	echo "    -- Options  ${FPM_FFLAGS}"
 	source scripts/compile_all.csh ${opt} ${comp} >& compile_${opt}_${comp}.log
 #
 	echo "===================================================================================================="

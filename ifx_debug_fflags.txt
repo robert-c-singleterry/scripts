@@ -1,1 +1,1 @@
--list -list-line-len=132 -show all -traceback -heap-arrays -g3 -O0 -fp-model=strict -check all,nouninit,noarg_temp_created 
+-list -list-line-len=132 -show all -traceback -heap-arrays -g3 -O0 -fp-model-strict -check all,nouninit,noarg_temp_created 

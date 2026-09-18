@@ -27,7 +27,15 @@ endif
 #
 setenv FPM_FC "$comp"
 unsetenv FPM_LDFLAGS
-setenv FPM_FFLAGS "`cat ../scripts/${FPM_FC}_${type}_fflags.txt`"
+if ( -e "../scripts/${FPM_FC}_${type}_fflags.txt" ) then
+    setenv FPM_FFLAGS "`cat ../scripts/${FPM_FC}_${type}_fflags.txt`"
+else if ( -e "scripts/${FPM_FC}_${type}_fflags.txt" ) then
+    setenv FPM_FFLAGS "`cat scripts/${FPM_FC}_${type}_fflags.txt`"
+else
+    echo "Cannot find ${FPM_FC}_${type}_fflags.txt"
+    echo "ABORT  ************************************************************"
+    exit
+endif
 #
 echo "This is what you asked for: =*=${FPM_FC}=*= compiler with flags =*=${FPM_FFLAGS}=*="
 #

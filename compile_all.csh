@@ -25,11 +25,14 @@ if ( $compiler != "ifx"  &&  $compiler != "gfortran" ) then
     exit
 endif
 #
+echo "Compiler Details for ${compiler} with optimization: ${debug}:"
 if ( $compiler != "ifx" ) then
     module purge
     module add compiler/latest
     ifx --version
 endif
+echo
+gfortran --version
 #
 echo
 echo "****************************************************************************************************"
@@ -66,12 +69,12 @@ foreach project ( "`cat scripts/progs.dat`" )
 #
     echo "****************************************************************************************************"
     echo "Wiping out all previous compiles"
-    foreach file ( "build.log" "run.log" "install.log" )
+    foreach file ( "build_${compiler}_${debug}.log" "run_${compiler}_${debug}.log" "install_${compiler}_${debug}.log" "pull_${compiler}_${debug}.log" )
 	if ( -e $file ) then
 	    rm $file
 	endif
     end
-    foreach direct ( "build" "lst" "yaml" )
+    foreach direct ( "build" "lst_${compiler}_${debug}" "yaml_${compiler}_${debug}" )
 	if ( -d $direct ) then
 	    rm -rf $direct
 	endif
@@ -82,10 +85,7 @@ foreach project ( "`cat scripts/progs.dat`" )
     echo "****************************************************************************************************"
     echo "Pulling down the latest git repository"
     echo "****************************************************************************************************"
-    if ( -e pull.log ) then
-	rm pull.log
-    endif
-    git pull >& pull.log
+    git pull >& pull_${compiler}_${debug}.log
 #
     chdir ..
 #
@@ -121,19 +121,13 @@ foreach project ( "`cat scripts/progs.dat`" )
 #
     echo "****************************************************************************************************"
     echo "Building with  =*=${FPM_FC}=*=  with  =*=${FPM_FFLAGS}=*="
-    if ( -e build.log ) then
-	rm build.log
-    endif
-    source build.csh >& build.log
-    printf "Build log for Project %-21s: %s\n" ${project} "`tail -n 1 build.log`"
+    source build.csh >& build_${compiler}_${debug}.log
+    printf "Build log for Project %-21s: %s\n" ${project} "`tail -n 1 build_${compiler}_${debug}.log`"
 #
     echo "****************************************************************************************************"
     echo "Running"
-    if ( -e run.log ) then
-	rm run.log
-    endif
-    source run.csh >& run.log
-    printf "Run log for Executable Project %-21s: %i\n" ${project} "`grep -i -c '<ERROR>' run.log`"
+    source run.csh >& run_${compiler}_${debug}.log
+    printf "Run log for Executable Project %-21s: %i\n" ${project} "`grep -i -c '<ERROR>' run_${compiler}_${debug}.log`"
 #
     echo "****************************************************************************************************"
     echo "Moving Files"
@@ -151,10 +145,7 @@ foreach project ( "`cat scripts/progs.dat`" )
     if ( -e "install.csh" ) then
         echo "****************************************************************************************************"
 	echo "Installing"
-	if ( -e install.log ) then
-	    rm install.log
-	endif
-	source install.csh >& install.log
+	source install.csh >& install_${compiler}_${debug}.log
     endif
 #
     echo "****************************************************************************************************"
@@ -170,7 +161,7 @@ echo "==========================================================================
 echo "===================================================================================================="
 echo
 #
-source scripts/build_success.csh
+source scripts/build_success.csh ${compiler} ${debug}
 #
 echo "===================================================================================================="
 echo "===================================================================================================="
@@ -179,6 +170,6 @@ echo "==========================================================================
 echo "===================================================================================================="
 echo
 #
-source scripts/run_success.csh
+source scripts/run_success.csh ${compiler} ${debug}
 #
 exit
