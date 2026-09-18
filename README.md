@@ -9,7 +9,7 @@
 - compile_all.csh
    * compiles all projects in the `progs.dat` file
 - copyright.csh
-   * changes the copyright from 2024 or 2025 to 2026
+   * changes the copyright from 2024 or 2025 to 2026 or after editing, whatever is needed
 - del_build.csh
    * deletes the `build`, `lst`, and `yaml` directories created by `compile_all.csh` script
 - git_status.csh

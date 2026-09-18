@@ -83,7 +83,7 @@ foreach project ( "`cat scripts/progs.dat`" )
 	rm *.${direct} >& /dev/null
     end
     echo "****************************************************************************************************"
-    echo "Pulling down the latest git repository"
+    echo "Pulling down the latest git repository to pull_${compiler}_${debug}.log"
     echo "****************************************************************************************************"
     git pull >& pull_${compiler}_${debug}.log
 #
@@ -120,12 +120,12 @@ foreach project ( "`cat scripts/progs.dat`" )
     $FPM_FC --version
 #
     echo "****************************************************************************************************"
-    echo "Building with  =*=${FPM_FC}=*=  with  =*=${FPM_FFLAGS}=*="
+    echo "Building with  =*=${FPM_FC}=*=  with  ${debug}  which are flags  =*=${FPM_FFLAGS}=*="
     source build.csh >& build_${compiler}_${debug}.log
     printf "Build log for Project %-21s: %s\n" ${project} "`tail -n 1 build_${compiler}_${debug}.log`"
 #
     echo "****************************************************************************************************"
-    echo "Running"
+    echo "Running to  run_${compiler}_${debug}.log"
     source run.csh >& run_${compiler}_${debug}.log
     printf "Run log for Executable Project %-21s: %i\n" ${project} "`grep -i -c '<ERROR>' run_${compiler}_${debug}.log`"
 #
@@ -144,7 +144,7 @@ foreach project ( "`cat scripts/progs.dat`" )
 #
     if ( -e "install.csh" ) then
         echo "****************************************************************************************************"
-	echo "Installing"
+	echo "Installing to  install_${compiler}_${debug}.log"
 	source install.csh >& install_${compiler}_${debug}.log
     endif
 #

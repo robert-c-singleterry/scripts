@@ -20,12 +20,12 @@ foreach opt  ( "debug" "release" )
 	echo "===================================================================================================="
 	echo "Print out the building success for  ${FPM_FC}  with Fortran flags  ${FPM_FFLAGS}"
 	echo "===================================================================================================="
-	source scripts/build_success.csh
+	source scripts/build_success.csh ${comp} ${opt}
 #
 	echo "===================================================================================================="
 	echo "Print out the running success for  ${FPM_FC}  with Fortran flags  ${FPM_FFLAGS}"
 	echo "===================================================================================================="
-	source scripts/run_success.csh
+	source scripts/run_success.csh ${comp} ${opt}
 #
 	@ counter ++
 #

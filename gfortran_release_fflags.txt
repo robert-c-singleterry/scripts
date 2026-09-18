@@ -1,1 +1,1 @@
--ffree-form -ffree-line-length-0 -fno-automatic -g3 -fbacktrace -O3 
+-ffree-form -ffree-line-length-0 -fmax-stack-var-size=0 -g3 -fbacktrace -O3 
