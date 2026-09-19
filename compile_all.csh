@@ -130,15 +130,15 @@ foreach project ( "`cat scripts/progs.dat`" )
     printf "Run log for Executable Project %-21s: %i\n" ${project} "`grep -i -c '<ERROR>' run_${compiler}_${debug}.log`"
 #
     echo "****************************************************************************************************"
-    echo "Moving Files"
+    echo "Moving Files to  lst_${compiler}_${debug}  and/or  yaml_${compiler}_${debug}  if necessary"
     foreach move_file ( "lst" "yaml" )
 	set cnt = "`( ls -1 *.${move_file} > /dev/null ) |& wc -l`"
 	if ( $cnt == "0" ) then
-	    if ( -d ${move_file} ) then
-		rm -rf ${move_file}
+	    if ( -d ${move_file}_${compiler}_${debug} ) then
+		rm -rf ${move_file}_${compiler}_${debug}
 	    endif
-	    mkdir ${move_file}
-	    mv *.${move_file} ${move_file}
+	    mkdir ${move_file}_${compiler}_${debug}
+	    mv *.${move_file} ${move_file}_${compiler}_${debug}
 	endif
     end
 #
