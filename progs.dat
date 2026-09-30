@@ -4,6 +4,7 @@ cla
 create_mcnp_norbury
 csv_2_dat
 D_data
+differentiation
 direction_cosines
 E_data
 excel_write_data
@@ -13,6 +14,7 @@ H_data
 integration
 interpolation
 kind_parameters
+least_squares
 log_distribution
 mctal2E
 mctal2GyE
