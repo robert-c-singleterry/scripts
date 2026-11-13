@@ -43,7 +43,7 @@ echo "**************************************************************************
 echo
 #
 #####################################################################################################
-# Get the total num,ber of files for each
+# Get the total number of files for each
 #####################################################################################################
 #
 set progs_count = `cat scripts/progs.dat | wc -l`
@@ -121,13 +121,30 @@ foreach project ( "`cat scripts/progs.dat`" )
 #
     echo "****************************************************************************************************"
     echo "Building with  =*=${FPM_FC}=*=  with  ${debug}  which are flags  =*=${FPM_FFLAGS}=*="
+    set start = `date +%s`
     source build.csh >& build_${compiler}_${debug}.log
-    printf "Build log for Project %-21s: %s\n" ${project} "`tail -n 1 build_${compiler}_${debug}.log`"
+    set end   = `date +%s`
+    @ delta = $end - $start
+    printf "Build log for Project %-21s and took %-10s seconds: %s\n" "${project}" "${delta}" "`tail -n 1 build_${compiler}_${debug}.log`"
 #
     echo "****************************************************************************************************"
     echo "Running to  run_${compiler}_${debug}.log"
+    set start = `date +%s`
     source run.csh >& run_${compiler}_${debug}.log
-    printf "Run log for Executable Project %-21s: %i\n" ${project} "`grep -i -c '<ERROR>' run_${compiler}_${debug}.log`"
+    set end   = `date +%s`
+    @ delta = $end - $start
+    set num = `grep -i -c '<ERROR>' run_${compiler}_${debug}.log`
+    if ( $num == 0 ) then
+       set flag = "    good   "
+    else
+	set flag = "**  BAD  **"
+    endif
+    set check = `echo "${flag}" | cut -c1-2`
+    if ( "${check}" == "**" ) then
+	printf "Run log for Executable Project %-21s and took %-10s seconds: %s   %s\n" "${project}" "${delta}" "${flag}" "${project}"
+    else
+	printf "Run log for Executable Project %-21s and took %-10s seconds: %s     \n" "${project}" "${delta}" "${flag}"
+    endif
 #
     echo "****************************************************************************************************"
     echo "Moving Files to  lst_${compiler}_${debug}  and/or  yaml_${compiler}_${debug}  if necessary"
