@@ -6,7 +6,7 @@ set counter = 1
 set tot = 4
 #
 foreach opt  ( "debug" "release" )
-    foreach comp ( "gfortran" "ifx" )
+    foreach comp ( "gfortran" "flang" "ifx" )
 #
 	if ( -e compile_${opt}_${comp}.log ) then
 	    rm  compile_${opt}_${comp}.log

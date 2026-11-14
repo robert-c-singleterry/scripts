@@ -13,8 +13,8 @@ set type = "$2"
 # Check input for valid values
 #####################################################################################################
 #
-if ( $comp != "gfortran"  &&  $comp != "ifx"  ) then
-    echo "% source init.csh <gfortran|ifx> <release|debug>"
+if ( $comp != "gfortran"  &&  $comp != "ifx"  &&  $comp != "flang" ) then
+    echo "% source init.csh <gfortran|ifx|flang> <release|debug>"
     echo "   Your Input: -${comp}-  -${type}-"
     exit
 endif
