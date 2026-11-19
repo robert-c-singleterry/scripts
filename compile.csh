@@ -3,10 +3,10 @@
 source scripts/git_status.csh
 #
 set counter = 1
-set tot = 4
+set tot = 8
 #
 foreach opt  ( "debug" "release" )
-    foreach comp ( "gfortran" "flang" "ifx" )
+    foreach comp ( "gfortran" "flang" "lfortran" "ifx" )
 #
 	if ( -e compile_${opt}_${comp}.log ) then
 	    rm  compile_${opt}_${comp}.log

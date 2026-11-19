@@ -1,0 +1,1 @@
+--cpp --no-style-suggestions --realloc-lhs-arrays --separate-compilation --static --verbose --no-fast-math --array-bounds-checking --strict-array-bounds-checking --disable-implicit-typing --legacy-array-sections

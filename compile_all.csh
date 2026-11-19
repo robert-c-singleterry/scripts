@@ -14,13 +14,13 @@ set compiler = "$2"
 #####################################################################################################
 #
 if ( $debug != "release"  &&  $debug != "debug" ) then
-    echo "% source compile_all.csh <release|debug> <ifx|gfortran|flang>"
+    echo "% source compile_all.csh <release|debug> <ifx|gfortran|flang|lfortran>"
     echo "   Your Input: -${debug}- -${compiler}-"
     exit
 endif
 #
-if ( $compiler != "ifx"  &&  $compiler != "gfortran" ) then
-    echo "% source compile_all.csh <release|debug> <ifx|gfortran|flang>"
+if ( $compiler != "ifx"  &&  $compiler != "gfortran"  &&  $compiler != "flang"  &&  $compiler != "lfortran" ) then
+    echo "% source compile_all.csh <release|debug> <ifx|gfortran|flang|lfortran>"
     echo "   Your Input: -${debug}- -${compiler}-"
     exit
 endif
@@ -30,11 +30,15 @@ if ( $compiler != "ifx" ) then
     module purge
     module add compiler/latest
     ifx --version
+    echo
+    gfortran --version
 else if ( $compiler != "flang" ) then
     flang --version
+else if ( $compiler != "lfortran" ) then
+    lfortran --version
+else if ( $compiler != "gfortran" ) then
+    gfortran --version
 endif
-echo
-gfortran --version
 #
 echo
 echo "****************************************************************************************************"

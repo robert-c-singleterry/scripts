@@ -1,0 +1,1 @@
+--cpp --fast --realloc-lhs-arrays --separate-compilation --no-style-suggestions -target x86-64 --march native --mcpu native --mtune native --no-array-bounds-checking --legacy-array-sections 

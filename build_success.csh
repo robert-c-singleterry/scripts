@@ -1,14 +1,14 @@
 #!/bin/csh
 #
 if ( $1 == "" ) then
-    echo "No arguments: compiler <ifx|gfortran> and optimization <debug|release>"
+    echo "No arguments: compiler <ifx|gfortran|flang> and optimization <debug|release>"
     exit
 endif
 #
 set compiler = $1
 set debug    = $2
 #
-eecho
+echo
 #
 foreach project ( "`cat scripts/progs.dat`" )
 #
