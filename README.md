@@ -11,7 +11,7 @@
 - copyright.csh
    * changes the copyright from 2024 or 2025 to 2026 or after editing, whatever is needed
 - del_build.csh
-   * deletes the `build`, `lst`, and `yaml` directories created by `compile_all.csh` script
+   * deletes the `build`, `lst*`, `yaml*`, `optrpt*` directories created by `compile_all.csh` script
 - git_status.csh
    * performs a `git status` in the `progs.dat` file
 - init.csh
@@ -21,7 +21,7 @@
 - run_success.csh
    * search the `run.log` file for the `<ERROR>` string
 - wipe.csh
-   * deletes the `build`, `lst`, and `yaml` directories created by `compile_all.csh` script along with the `*.log` files
+   * deletes the `build`, `lst`, `yaml`, and `optrpt` directories created by `compile_all.csh` script along with the `*.log` files
 - progs.dat
    * the list of bulk projects to include in a bulk script
    * not included so far

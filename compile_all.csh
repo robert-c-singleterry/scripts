@@ -80,12 +80,12 @@ foreach project ( "`cat scripts/progs.dat`" )
 	    rm $file
 	endif
     end
-    foreach direct ( "build" "lst_${compiler}_${debug}" "yaml_${compiler}_${debug}" )
+    foreach direct ( "build" "lst_${compiler}_${debug}" "yaml_${compiler}_${debug}" "optrpt_${compiler}_${debug}" )
 	if ( -d $direct ) then
 	    rm -rf $direct
 	endif
     end
-    foreach direct ( "lst" "yaml" )
+    foreach direct ( "lst" "yaml" "optrpt" )
 	rm *.${direct} >& /dev/null
     end
     echo "****************************************************************************************************"
@@ -153,8 +153,8 @@ foreach project ( "`cat scripts/progs.dat`" )
     endif
 #
     echo "****************************************************************************************************"
-    echo "Moving Files to  lst_${compiler}_${debug}  and/or  yaml_${compiler}_${debug}  if necessary"
-    foreach move_file ( "lst" "yaml" )
+    echo "Moving Files to  lst_${compiler}_${debug}  and/or  yaml_${compiler}_${debug}  and/or  optrpt_${compiler}_${debug}  if necessary"
+    foreach move_file ( "lst" "yaml" "optrpt" )
 	set cnt = "`( ls -1 *.${move_file} > /dev/null ) |& wc -l`"
 	if ( $cnt == "0" ) then
 	    if ( -d ${move_file}_${compiler}_${debug} ) then
