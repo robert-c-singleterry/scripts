@@ -31,7 +31,6 @@ if ( $compiler != "ifx" ) then
     module add compiler/latest
     ifx --version
     echo
-    gfortran --version
 else if ( $compiler != "flang" ) then
     flang --version
 else if ( $compiler != "lfortran" ) then
