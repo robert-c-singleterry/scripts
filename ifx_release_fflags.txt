@@ -1,1 +1,1 @@
--list -list-line-len=132 -show all -traceback -heap-arrays -g3 -O3 -fp-model=strict -check none -qopt-report=3 -xCORE-AVX2 -WB -align array64byte -fno-alias -finline-functions -pad -funroll-loops 
+-list -list-line-len=132 -show all -traceback -heap-arrays -g3 -O3 -fp-model=strict -check none -qopt-report=3 -WB -align array64byte -fno-alias -finline-functions -pad -funroll-loops -xCORE-AVX2 -fiopenmp
